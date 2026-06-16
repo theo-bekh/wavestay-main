@@ -1,3 +1,6 @@
+// Prix de base de référence pour le calcul du tarif XL (2×)
+export const BASE_PRICE_REFERENCE = 189
+
 export const rooms = [
   {
     id: 'classique',
@@ -81,8 +84,56 @@ export const rooms = [
       'Petit-déjeuner inclus',
     ],
   },
+  {
+    id: 'xl',
+    name: 'Chambre XL Premium',
+    type: 'xl',
+    premiumOnly: true,
+    shortDescription: 'Chambre XL exclusive de 55 m² réservée aux clients premium, avec espace lounging et vue sur Paris.',
+    longDescription:
+      "La Chambre XL Premium est notre nouvelle référence en matière de confort exclusif. Conçue spécialement pour nos clients premium, elle offre 55 m² repensés pour allier espace, élégance et services sur mesure. Grand lit King Size, coin salon avec canapé, vue dégagée sur les toits parisiens et accès prioritaire à tous les services de l'hôtel.",
+    pricePerNight: BASE_PRICE_REFERENCE * 2,
+    surface: 55,
+    bedType: 'Lit King Size XL',
+    maxGuests: 3,
+    images: [
+      'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&q=80',
+      'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80',
+      'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&q=80',
+      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80',
+    ],
+    amenities: [
+      'Accès réservé clients premium',
+      'Wi-Fi haut débit dédié',
+      'Climatisation & purificateur d\'air',
+      'Coin salon privé',
+      'TV OLED 65"',
+      'Machine Nespresso & minibar premium',
+      'Peignoir, chaussons & kit soins',
+      'Service en chambre 24/7 prioritaire',
+      'Petit-déjeuner inclus',
+      'Transfert aéroport offert',
+    ],
+  },
 ]
 
 export function getRoomById(id) {
   return rooms.find((room) => room.id === id)
+}
+
+/**
+ * Retourne les chambres accessibles selon le statut premium de l'utilisateur.
+ * Les chambres de type XL (premiumOnly: true) sont exclues pour les non-premium.
+ */
+export function getAvailableRooms(isPremium = false) {
+  return rooms.filter((room) => !room.premiumOnly || isPremium)
+}
+
+/**
+ * Vérifie si une chambre est accessible à un utilisateur.
+ * Renvoie false si la chambre est premiumOnly et l'utilisateur non-premium.
+ */
+export function canAccessRoom(room, isPremium = false) {
+  if (!room) return false
+  return !room.premiumOnly || isPremium
 }

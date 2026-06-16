@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
-import { getRoomById } from '../data/rooms'
+import { getRoomById, canAccessRoom } from '../data/rooms'
+import { useUser } from '../context/UserContext'
 
 function todayPlus(days) {
   const d = new Date()
@@ -12,6 +13,7 @@ export default function BookingPage() {
   const { roomId } = useParams()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
+  const { isPremium } = useUser()
   const room = getRoomById(roomId)
 
   const checkIn = searchParams.get('checkIn') || todayPlus(7)
@@ -35,6 +37,25 @@ export default function BookingPage() {
     )
   }
 
+  // Accès refusé aux chambres XL pour les non-premium (403)
+  if (!canAccessRoom(room, isPremium)) {
+    return (
+      <div className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gold/10">
+          <span className="text-3xl text-gold">★</span>
+        </div>
+        <h1 className="text-2xl font-semibold text-ink">Accès Premium requis</h1>
+        <p className="mt-3 text-slate-600">
+          La réservation d'une chambre XL est réservée aux clients{' '}
+          <strong className="text-gold-dark">Premium</strong>.
+        </p>
+        <Link to="/" className="mt-6 inline-block rounded-full bg-ink px-6 py-2 text-sm font-medium text-white">
+          Retour à l'accueil
+        </Link>
+      </div>
+    )
+  }
+
   const nights = Math.max(
     Math.round((new Date(checkOut) - new Date(checkIn)) / 86400000),
     1
@@ -48,6 +69,8 @@ export default function BookingPage() {
       const reservation = {
         roomId: room.id,
         roomName: room.name,
+        roomType: room.premiumOnly ? 'xl' : room.id,
+        isPremiumRoom: room.premiumOnly === true,
         firstName,
         lastName,
         email,
@@ -56,6 +79,7 @@ export default function BookingPage() {
         checkOut,
         guests,
         nights,
+        pricePerNight: room.pricePerNight,
         total,
         reference: 'WS-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
       }
@@ -114,16 +138,26 @@ export default function BookingPage() {
           </button>
         </form>
 
-        <aside className="rounded-2xl border border-slate-200 bg-cream p-6">
+        <aside className={`rounded-2xl border bg-cream p-6 ${room.premiumOnly ? 'border-gold/50' : 'border-slate-200'}`}>
           <img
             src={room.images[0]}
             alt={room.name}
             className="aspect-[16/10] w-full rounded-lg object-cover"
           />
-          <h3 className="mt-4 text-lg font-semibold text-ink">{room.name}</h3>
+          <div className="mt-4 flex items-center gap-2">
+            <h3 className="text-lg font-semibold text-ink">{room.name}</h3>
+            {room.premiumOnly && (
+              <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-semibold text-white">
+                ★ XL
+              </span>
+            )}
+          </div>
           <p className="mt-1 text-sm text-slate-600">
             {room.surface} m² · {room.bedType}
           </p>
+          {room.premiumOnly && (
+            <p className="mt-1 text-xs text-gold-dark font-medium">Tarif premium · 2× tarif de base</p>
+          )}
 
           <dl className="mt-5 space-y-2 border-t border-slate-200 pt-5 text-sm">
             <Row label="Arrivée" value={formatDate(checkIn)} />
@@ -134,7 +168,7 @@ export default function BookingPage() {
           </dl>
 
           <div className="mt-4 flex justify-between border-t border-slate-200 pt-4 text-base font-semibold text-ink">
-            <span>Total</span>
+            <span>Total (TVA incluse)</span>
             <span>{total}€</span>
           </div>
         </aside>

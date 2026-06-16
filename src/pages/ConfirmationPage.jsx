@@ -39,7 +39,14 @@ export default function ConfirmationPage() {
           <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
             <div>
               <dt className="text-slate-500">Chambre</dt>
-              <dd className="mt-1 font-medium text-ink">{state.roomName}</dd>
+              <dd className="mt-1 font-medium text-ink">
+                {state.roomName}
+                {state.isPremiumRoom && (
+                  <span className="ml-2 inline-block rounded-full bg-gold px-2 py-0.5 text-xs font-semibold text-white align-middle">
+                    ★ XL Premium
+                  </span>
+                )}
+              </dd>
             </div>
             <div>
               <dt className="text-slate-500">Voyageurs</dt>
@@ -55,8 +62,19 @@ export default function ConfirmationPage() {
               <dt className="text-slate-500">Départ</dt>
               <dd className="mt-1 font-medium text-ink">{formatDate(state.checkOut)}</dd>
             </div>
+            {state.pricePerNight && (
+              <div className="col-span-2">
+                <dt className="text-slate-500">Tarif appliqué</dt>
+                <dd className="mt-1 font-medium text-ink">
+                  {state.pricePerNight}€ / nuit
+                  {state.isPremiumRoom && (
+                    <span className="ml-1 text-xs text-gold-dark">(tarif premium, TVA incluse)</span>
+                  )}
+                </dd>
+              </div>
+            )}
             <div className="col-span-2 border-t border-slate-200 pt-4">
-              <dt className="text-slate-500">Total ({state.nights} nuit{state.nights > 1 ? 's' : ''})</dt>
+              <dt className="text-slate-500">Total ({state.nights} nuit{state.nights > 1 ? 's' : ''}) · TVA incluse</dt>
               <dd className="mt-1 text-xl font-semibold text-ink">{state.total}€</dd>
             </div>
           </dl>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { rooms } from '../data/rooms'
+import { getAvailableRooms } from '../data/rooms'
 import RoomCard from '../components/RoomCard'
+import { useUser } from '../context/UserContext'
 
 function todayPlus(days) {
   const d = new Date()
@@ -9,9 +10,12 @@ function todayPlus(days) {
 }
 
 export default function HomePage() {
+  const { isPremium } = useUser()
   const [checkIn, setCheckIn] = useState(todayPlus(7))
   const [checkOut, setCheckOut] = useState(todayPlus(8))
   const [guests, setGuests] = useState(2)
+
+  const visibleRooms = getAvailableRooms(isPremium)
 
   return (
     <>
@@ -89,8 +93,13 @@ export default function HomePage() {
           <div>
             <p className="text-sm uppercase tracking-[0.3em] text-gold">Nos chambres</p>
             <h2 className="mt-2 text-3xl font-semibold text-ink">
-              {rooms.length} chambres disponibles
+              {visibleRooms.length} chambre{visibleRooms.length > 1 ? 's' : ''} disponible{visibleRooms.length > 1 ? 's' : ''}
             </h2>
+            {!isPremium && (
+              <p className="mt-1 text-sm text-slate-400">
+                Passez au statut Premium pour accéder aux chambres XL exclusives.
+              </p>
+            )}
           </div>
           <p className="hidden text-sm text-slate-500 sm:block">
             Tarifs pour {guests} voyageur{guests > 1 ? 's' : ''} · 1 nuit
@@ -98,7 +107,7 @@ export default function HomePage() {
         </div>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {rooms.map((room) => (
+          {visibleRooms.map((room) => (
             <RoomCard key={room.id} room={room} />
           ))}
         </div>
