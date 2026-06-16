@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { useUser } from '../context/UserContext'
+
+const SPORT_DETENTE_PRICE = 30
 
 function todayPlus(days) {
   const d = new Date()
@@ -9,9 +12,11 @@ function todayPlus(days) {
 
 export default function BookingWidget({ room }) {
   const navigate = useNavigate()
+  const { isPremium } = useUser()
   const [checkIn, setCheckIn] = useState(todayPlus(7))
   const [checkOut, setCheckOut] = useState(todayPlus(8))
   const [guests, setGuests] = useState(2)
+  const [subscribeSport, setSubscribeSport] = useState(false)
 
   const nights = useMemo(() => {
     const a = new Date(checkIn)
@@ -20,11 +25,18 @@ export default function BookingWidget({ room }) {
     return Math.max(diff, 1)
   }, [checkIn, checkOut])
 
-  const total = nights * room.pricePerNight
+  const sportPrice = isPremium ? 0 : SPORT_DETENTE_PRICE
+  const roomTotal = nights * room.pricePerNight
+  const total = roomTotal + (subscribeSport ? sportPrice : 0)
 
   function handleSubmit(e) {
     e.preventDefault()
-    const params = new URLSearchParams({ checkIn, checkOut, guests: String(guests) })
+    const params = new URLSearchParams({
+      checkIn,
+      checkOut,
+      guests: String(guests),
+      subscribeSport: String(subscribeSport),
+    })
     navigate(`/booking/${room.id}?${params.toString()}`)
   }
 
@@ -81,13 +93,46 @@ export default function BookingWidget({ room }) {
         </select>
       </label>
 
+      <div className="mt-5 rounded-xl border border-slate-200 p-4">
+        <label className="flex cursor-pointer items-start gap-3">
+          <input
+            type="checkbox"
+            checked={subscribeSport}
+            onChange={(e) => setSubscribeSport(e.target.checked)}
+            className="mt-0.5 h-4 w-4 cursor-pointer accent-gold"
+          />
+          <div className="flex-1">
+            <p className="text-sm font-medium text-ink">Abonnement Sport &amp; Détente</p>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Accès illimité spa, piscine &amp; salle de sport pendant votre séjour
+            </p>
+          </div>
+          <span className="text-sm font-semibold text-gold-dark">
+            {isPremium ? (
+              <span className="flex flex-col items-end">
+                <span className="text-green-600">0€</span>
+                <span className="text-xs font-normal text-slate-400 line-through">30€</span>
+              </span>
+            ) : (
+              `${sportPrice}€`
+            )}
+          </span>
+        </label>
+      </div>
+
       <dl className="mt-5 space-y-2 border-t border-slate-100 pt-5 text-sm">
         <div className="flex justify-between text-slate-600">
           <dt>
             {room.pricePerNight}€ × {nights} nuit{nights > 1 ? 's' : ''}
           </dt>
-          <dd>{total}€</dd>
+          <dd>{roomTotal}€</dd>
         </div>
+        {subscribeSport && (
+          <div className="flex justify-between text-slate-600">
+            <dt>Abonnement Sport &amp; Détente</dt>
+            <dd>{sportPrice === 0 ? <span className="text-green-600">Offert</span> : `${sportPrice}€`}</dd>
+          </div>
+        )}
         <div className="flex justify-between text-slate-600">
           <dt>Taxes et frais</dt>
           <dd>Inclus</dd>
