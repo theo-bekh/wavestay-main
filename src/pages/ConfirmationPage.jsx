@@ -73,9 +73,38 @@ export default function ConfirmationPage() {
                 </dd>
               </div>
             )}
-            <div className="col-span-2 border-t border-slate-200 pt-4">
-              <dt className="text-slate-500">Total ({state.nights} nuit{state.nights > 1 ? 's' : ''}) · TVA incluse</dt>
-              <dd className="mt-1 text-xl font-semibold text-ink">{state.total}€</dd>
+            {state.subscribeSport && (
+              <div className="col-span-2 rounded-lg bg-white p-3 border border-slate-200">
+                <dt className="text-slate-500">Abonnement Sport &amp; Détente</dt>
+                <dd className="mt-1 font-medium text-ink flex items-center gap-2">
+                  <span>Spa, piscine &amp; salle de sport inclus</span>
+                  {state.sportPrice === 0 ? (
+                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-700">
+                      Offert Premium
+                    </span>
+                  ) : (
+                    <span className="text-sm text-slate-600">+{state.sportPrice}€</span>
+                  )}
+                </dd>
+              </div>
+            )}
+            <div className="col-span-2 border-t border-slate-200 pt-4 space-y-1">
+              {state.roomTotal != null && state.subscribeSport && (
+                <>
+                  <div className="flex justify-between text-sm text-slate-500">
+                    <dt>Chambre ({state.nights} nuit{state.nights > 1 ? 's' : ''})</dt>
+                    <dd>{state.roomTotal}€</dd>
+                  </div>
+                  <div className="flex justify-between text-sm text-slate-500">
+                    <dt>Sport &amp; Détente</dt>
+                    <dd>{state.sportPrice === 0 ? <span className="text-green-600">Offert</span> : `${state.sportPrice}€`}</dd>
+                  </div>
+                </>
+              )}
+              <div className="flex justify-between">
+                <dt className="text-slate-500">Total · TVA incluse</dt>
+                <dd className="mt-1 text-xl font-semibold text-ink">{state.total}€</dd>
+              </div>
             </div>
           </dl>
         </div>

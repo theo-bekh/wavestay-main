@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { getRoomById, canAccessRoom } from '../data/rooms'
 import { useUser } from '../context/UserContext'
 
+const SPORT_DETENTE_PRICE = 30
+
 function todayPlus(days) {
   const d = new Date()
   d.setDate(d.getDate() + days)
@@ -19,6 +21,9 @@ export default function BookingPage() {
   const checkIn = searchParams.get('checkIn') || todayPlus(7)
   const checkOut = searchParams.get('checkOut') || todayPlus(8)
   const guests = Number(searchParams.get('guests') || 2)
+  const [subscribeSport, setSubscribeSport] = useState(
+    searchParams.get('subscribeSport') === 'true'
+  )
 
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
@@ -60,7 +65,9 @@ export default function BookingPage() {
     Math.round((new Date(checkOut) - new Date(checkIn)) / 86400000),
     1
   )
-  const total = nights * room.pricePerNight
+  const sportPrice = isPremium ? 0 : SPORT_DETENTE_PRICE
+  const roomTotal = nights * room.pricePerNight
+  const total = roomTotal + (subscribeSport ? sportPrice : 0)
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -80,6 +87,9 @@ export default function BookingPage() {
         guests,
         nights,
         pricePerNight: room.pricePerNight,
+        roomTotal,
+        subscribeSport,
+        sportPrice: subscribeSport ? sportPrice : 0,
         total,
         reference: 'WS-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
       }
@@ -119,6 +129,35 @@ export default function BookingPage() {
               />
               <Field label="Téléphone" value={phone} onChange={setPhone} type="tel" full />
             </div>
+          </fieldset>
+
+          <fieldset className="rounded-2xl border border-slate-200 p-6">
+            <legend className="px-2 text-sm font-semibold text-ink">Options</legend>
+            <label className="flex cursor-pointer items-start gap-4">
+              <input
+                type="checkbox"
+                checked={subscribeSport}
+                onChange={(e) => setSubscribeSport(e.target.checked)}
+                className="mt-1 h-4 w-4 cursor-pointer accent-gold"
+              />
+              <div className="flex-1">
+                <p className="text-sm font-medium text-ink">Abonnement Sport &amp; Détente</p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Accès illimité spa, piscine &amp; salle de sport pendant votre séjour
+                </p>
+              </div>
+              <div className="text-right">
+                {isPremium ? (
+                  <>
+                    <p className="text-sm font-semibold text-green-600">0€</p>
+                    <p className="text-xs text-slate-400 line-through">30€</p>
+                    <p className="text-xs text-gold-dark font-medium">Offert Premium</p>
+                  </>
+                ) : (
+                  <p className="text-sm font-semibold text-ink">{sportPrice}€</p>
+                )}
+              </div>
+            </label>
           </fieldset>
 
           <fieldset className="rounded-2xl border border-slate-200 p-6">
@@ -164,7 +203,13 @@ export default function BookingPage() {
             <Row label="Départ" value={formatDate(checkOut)} />
             <Row label="Voyageurs" value={`${guests} personne${guests > 1 ? 's' : ''}`} />
             <Row label="Nuits" value={nights} />
-            <Row label={`${room.pricePerNight}€ × ${nights}`} value={`${total}€`} />
+            <Row label={`${room.pricePerNight}€ × ${nights}`} value={`${roomTotal}€`} />
+            {subscribeSport && (
+              <Row
+                label="Sport & Détente"
+                value={sportPrice === 0 ? 'Offert' : `${sportPrice}€`}
+              />
+            )}
           </dl>
 
           <div className="mt-4 flex justify-between border-t border-slate-200 pt-4 text-base font-semibold text-ink">
