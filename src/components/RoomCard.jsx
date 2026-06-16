@@ -1,15 +1,26 @@
 import { Link } from 'react-router'
 
 export default function RoomCard({ room }) {
+  const isXL = room.premiumOnly === true
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
-      <Link to={`/rooms/${room.id}`} className="aspect-[16/10] overflow-hidden">
+    <article
+      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-shadow hover:shadow-lg ${
+        isXL ? 'border-gold/60 ring-1 ring-gold/30' : 'border-slate-200'
+      }`}
+    >
+      <Link to={`/rooms/${room.id}`} className="relative aspect-[16/10] overflow-hidden">
         <img
           src={room.images[0]}
           alt={room.name}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
+        {isXL && (
+          <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white shadow">
+            ★ Premium XL
+          </span>
+        )}
       </Link>
       <div className="flex flex-1 flex-col gap-4 p-6">
         <div>
@@ -22,13 +33,18 @@ export default function RoomCard({ room }) {
         <div className="mt-auto flex items-end justify-between border-t border-slate-100 pt-4">
           <div>
             <p className="text-xs uppercase tracking-wide text-slate-500">À partir de</p>
-            <p className="text-2xl font-semibold text-ink">
+            <p className={`text-2xl font-semibold ${isXL ? 'text-gold-dark' : 'text-ink'}`}>
               {room.pricePerNight}€<span className="text-sm font-normal text-slate-500"> / nuit</span>
             </p>
+            {isXL && (
+              <p className="mt-0.5 text-xs text-slate-400">Tarif premium (2× tarif de base)</p>
+            )}
           </div>
           <Link
             to={`/rooms/${room.id}`}
-            className="rounded-full bg-gold px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-gold-dark"
+            className={`rounded-full px-5 py-2 text-sm font-medium text-white transition-colors ${
+              isXL ? 'bg-gold hover:bg-gold-dark' : 'bg-gold hover:bg-gold-dark'
+            }`}
           >
             Voir la chambre
           </Link>

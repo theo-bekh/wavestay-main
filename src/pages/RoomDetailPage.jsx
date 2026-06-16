@@ -1,10 +1,12 @@
 import { Link, useParams } from 'react-router'
-import { getRoomById } from '../data/rooms'
+import { getRoomById, canAccessRoom } from '../data/rooms'
 import RoomGallery from '../components/RoomGallery'
 import BookingWidget from '../components/BookingWidget'
+import { useUser } from '../context/UserContext'
 
 export default function RoomDetailPage() {
   const { id } = useParams()
+  const { isPremium } = useUser()
   const room = getRoomById(id)
 
   if (!room) {
@@ -24,6 +26,33 @@ export default function RoomDetailPage() {
     )
   }
 
+  // Accès refusé aux chambres XL pour les non-premium (403)
+  if (!canAccessRoom(room, isPremium)) {
+    return (
+      <div className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gold/10">
+          <span className="text-3xl text-gold">★</span>
+        </div>
+        <h1 className="text-3xl font-semibold text-ink">Accès Premium requis</h1>
+        <p className="mt-3 text-slate-600">
+          La Chambre XL est exclusivement réservée aux clients avec le statut{' '}
+          <strong className="text-gold-dark">Premium</strong>.
+        </p>
+        <p className="mt-2 text-sm text-slate-400">
+          Activez le statut Premium depuis l'en-tête pour accéder à cette chambre.
+        </p>
+        <Link
+          to="/"
+          className="mt-6 inline-block rounded-full bg-ink px-6 py-2 text-sm font-medium text-white"
+        >
+          Retour aux chambres
+        </Link>
+      </div>
+    )
+  }
+
+  const isXL = room.premiumOnly === true
+
   return (
     <div className="mx-auto max-w-6xl px-6 py-10">
       <nav className="text-sm text-slate-500">
@@ -35,10 +64,22 @@ export default function RoomDetailPage() {
 
       <header className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold text-ink sm:text-4xl">{room.name}</h1>
+          <div className="flex items-center gap-3">
+            <h1 className="text-3xl font-semibold text-ink sm:text-4xl">{room.name}</h1>
+            {isXL && (
+              <span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white">
+                ★ Premium XL
+              </span>
+            )}
+          </div>
           <p className="mt-2 text-sm text-slate-500">
             {room.surface} m² · {room.bedType} · jusqu'à {room.maxGuests} personne{room.maxGuests > 1 ? 's' : ''}
           </p>
+          {isXL && (
+            <p className="mt-1 text-sm font-medium text-gold-dark">
+              {room.pricePerNight}€ / nuit · Tarif premium (2× tarif de base)
+            </p>
+          )}
         </div>
       </header>
 
