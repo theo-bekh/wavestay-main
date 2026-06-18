@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 
 export default function RoomCard({ room }) {
   const isXL = room.premiumOnly === true
+  const isPremiumPlus = room.id === 'premium-plus'
 
   return (
     <article
@@ -18,7 +19,7 @@ export default function RoomCard({ room }) {
         />
         {isXL && (
           <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white shadow">
-            ★ Premium XL
+            {isPremiumPlus ? '★ Premium +' : '★ Premium XL'}
           </span>
         )}
       </Link>
@@ -37,7 +38,9 @@ export default function RoomCard({ room }) {
               {room.pricePerNight}€<span className="text-sm font-normal text-slate-500"> / nuit</span>
             </p>
             {isXL && (
-              <p className="mt-0.5 text-xs text-slate-400">Tarif premium (2× tarif de base)</p>
+              <p className="mt-0.5 text-xs text-slate-400">
+                {isPremiumPlus ? 'Tarif premium (3× tarif de base)' : 'Tarif premium (2× tarif de base)'}
+              </p>
             )}
           </div>
           <Link
