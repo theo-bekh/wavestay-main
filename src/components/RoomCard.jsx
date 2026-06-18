@@ -1,8 +1,23 @@
 import { Link } from 'react-router'
 
+function getPremiumBadgeLabel(room) {
+  if (!room.premiumOnly) return null
+  if (room.premiumLabel) return room.premiumLabel
+  if (room.id === 'premium-plus') return '★ Premium +'
+  return '★ Premium XL'
+}
+
+function getPremiumPriceNote(room) {
+  if (!room.premiumOnly) return null
+  if (room.id === 'premium-plus') return 'Tarif premium (3× tarif de base)'
+  if (room.id === 'xl') return 'Tarif premium (2× tarif de base)'
+  return 'Tarif premium exclusif'
+}
+
 export default function RoomCard({ room }) {
   const isXL = room.premiumOnly === true
-  const isPremiumPlus = room.id === 'premium-plus'
+  const badgeLabel = getPremiumBadgeLabel(room)
+  const priceNote = getPremiumPriceNote(room)
 
   return (
     <article
@@ -17,9 +32,9 @@ export default function RoomCard({ room }) {
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {isXL && (
+        {isXL && badgeLabel && (
           <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white shadow">
-            {isPremiumPlus ? '★ Premium +' : '★ Premium XL'}
+            {badgeLabel}
           </span>
         )}
       </Link>
@@ -37,10 +52,8 @@ export default function RoomCard({ room }) {
             <p className={`text-2xl font-semibold ${isXL ? 'text-gold-dark' : 'text-ink'}`}>
               {room.pricePerNight}€<span className="text-sm font-normal text-slate-500"> / nuit</span>
             </p>
-            {isXL && (
-              <p className="mt-0.5 text-xs text-slate-400">
-                {isPremiumPlus ? 'Tarif premium (3× tarif de base)' : 'Tarif premium (2× tarif de base)'}
-              </p>
+            {isXL && priceNote && (
+              <p className="mt-0.5 text-xs text-slate-400">{priceNote}</p>
             )}
           </div>
           <Link
