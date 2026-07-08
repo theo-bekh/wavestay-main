@@ -150,6 +150,43 @@ export const rooms = [
       'Transfert aéroport offert',
     ],
   },
+  {
+    id: 'famille-premium',
+    name: 'Famille Premium',
+    type: 'famille-premium',
+    premiumOnly: true,
+    shortDescription: 'Suite familiale XXL exclusive de 100 m² pour 8 personnes, avec terrasse privée panoramique et jacuzzi privatif.',
+    longDescription:
+      "La suite Famille Premium est notre écrin XXL pensé pour les grands groupes et les familles les plus exigeantes. Ses 100 m² généreux réunissent quatre espaces de couchage modulables, un vaste salon familial, une terrasse privée panoramique sur les toits de Paris et un jacuzzi privatif pour des moments de détente inoubliables. Cuisine équipée, double salle de bain en marbre et services hôteliers sur mesure garantissent un séjour d'exception pour toute la famille.",
+    pricePerNight: BASE_PRICE_REFERENCE * 4,
+    surface: 100,
+    bedType: '2 lits King Size + 2 lits doubles',
+    maxGuests: 8,
+    images: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80',
+      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80',
+      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&q=80',
+      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&q=80',
+    ],
+    amenities: [
+      'Terrasse privée panoramique 30 m²',
+      'Jacuzzi privé',
+      'Suite XXL 100 m² pour 8 personnes',
+      'Accès réservé clients premium',
+      'Wi-Fi haut débit dédié fibre',
+      'Climatisation & purificateur d\'air premium',
+      'Cuisine équipée',
+      'Salon familial spacieux',
+      'Double salle de bain en marbre',
+      'TV OLED 85"',
+      'Machine Nespresso & minibar grand cru',
+      'Peignoir, chaussons & kit soins luxe',
+      'Service en chambre 24/7 prioritaire',
+      'Conciergerie dédiée 24/7',
+      'Petit-déjeuner gastronomique inclus',
+      'Transfert aéroport offert',
+    ],
+  },
 ]
 
 export function getRoomById(id) {
