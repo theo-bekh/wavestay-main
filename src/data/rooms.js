@@ -150,6 +150,43 @@ export const rooms = [
       'Transfert aéroport offert',
     ],
   },
+  {
+    id: 'family-luxe',
+    name: 'Suite Familiale Luxe',
+    type: 'family-luxe',
+    premiumOnly: true,
+    shortDescription: 'Suite familiale ultra-premium de 120 m² avec jacuzzi privatif, idéale pour les familles et groupes jusqu\'à 8 personnes.',
+    longDescription:
+      "La Suite Familiale Luxe est l'écrin parfait pour les familles et groupes en quête d'une expérience hôtelière d'exception. Ses 120 m² somptueux accueillent confortablement jusqu'à 8 personnes grâce à 2 lits King Size et 4 lits simples haut de gamme. Un jacuzzi privatif trône au cœur de la suite, invitant à la détente partagée. Deux salles de bain en marbre, un vaste salon familial, une cuisine équipée et un espace repas privatif complètent cet ensemble d'exception. Le service de conciergerie dédié veille à chaque instant sur le bon déroulement de votre séjour en famille.",
+    pricePerNight: BASE_PRICE_REFERENCE * 4,
+    surface: 120,
+    bedType: '2 lits King Size + 4 lits simples',
+    maxGuests: 8,
+    images: [
+      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80',
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80',
+      'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=80',
+      'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&q=80',
+    ],
+    amenities: [
+      'Jacuzzi privatif',
+      'Suite Familiale 120 m²',
+      'Capacité jusqu\'à 8 personnes',
+      'Accès exclusif clients premium',
+      '2 lits King Size + 4 lits simples haut de gamme',
+      'Wi-Fi haut débit dédié fibre',
+      'Climatisation & purificateur d\'air premium',
+      '2 salles de bain en marbre',
+      'Salon familial avec canapés grand confort',
+      'Cuisine équipée & espace repas privatif',
+      'TV OLED 85" + TV 55" (espace enfants)',
+      'Bar privatif & minibar grand cru',
+      'Peignoirs, chaussons & kits soins luxe (×8)',
+      'Conciergerie dédiée 24/7',
+      'Petit-déjeuner gastronomique inclus',
+      'Transfert aéroport offert',
+    ],
+  },
 ]
 
 export function getRoomById(id) {
