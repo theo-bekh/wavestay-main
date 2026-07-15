@@ -3,6 +3,22 @@ import { Link } from 'react-router'
 export default function RoomCard({ room }) {
   const isXL = room.premiumOnly === true
   const isPremiumPlus = room.id === 'premium-plus'
+  const isFamilySuite = room.type === 'family-suite'
+
+  function getBadgeLabel() {
+    if (isFamilySuite) return '★ Suite Famille'
+    if (isPremiumPlus) return '★ Premium +'
+    if (isXL) return '★ Premium XL'
+    return null
+  }
+
+  function getPricingNote() {
+    if (isFamilySuite) return 'Tarif premium (4× tarif de base)'
+    if (isPremiumPlus) return 'Tarif premium (3× tarif de base)'
+    return 'Tarif premium (2× tarif de base)'
+  }
+
+  const badgeLabel = getBadgeLabel()
 
   return (
     <article
@@ -17,9 +33,9 @@ export default function RoomCard({ room }) {
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {isXL && (
-          <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white shadow">
-            {isPremiumPlus ? '★ Premium +' : '★ Premium XL'}
+        {isXL && badgeLabel && (
+          <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold text-white shadow ${isFamilySuite ? 'bg-blue-600' : 'bg-gold'}`}>
+            {badgeLabel}
           </span>
         )}
       </Link>
@@ -39,15 +55,13 @@ export default function RoomCard({ room }) {
             </p>
             {isXL && (
               <p className="mt-0.5 text-xs text-slate-400">
-                {isPremiumPlus ? 'Tarif premium (3× tarif de base)' : 'Tarif premium (2× tarif de base)'}
+                {getPricingNote()}
               </p>
             )}
           </div>
           <Link
             to={`/rooms/${room.id}`}
-            className={`rounded-full px-5 py-2 text-sm font-medium text-white transition-colors ${
-              isXL ? 'bg-gold hover:bg-gold-dark' : 'bg-gold hover:bg-gold-dark'
-            }`}
+            className="rounded-full px-5 py-2 text-sm font-medium text-white transition-colors bg-gold hover:bg-gold-dark"
           >
             Voir la chambre
           </Link>
