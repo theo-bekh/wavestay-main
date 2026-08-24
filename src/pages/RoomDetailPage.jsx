@@ -6,7 +6,7 @@ import { useUser } from '../context/UserContext'
 
 export default function RoomDetailPage() {
   const { id } = useParams()
-  const { isPremium } = useUser()
+  const { isPremium, isVIP } = useUser()
   const room = getRoomById(id)
 
   if (!room) {
@@ -26,20 +26,34 @@ export default function RoomDetailPage() {
     )
   }
 
-  // Accès refusé aux chambres XL pour les non-premium (403)
-  if (!canAccessRoom(room, isPremium)) {
+  // Accès refusé aux chambres premium/VIP selon le statut utilisateur
+  if (!canAccessRoom(room, isPremium, isVIP)) {
+    const isVIPRoom = room.type === 'vip'
     return (
       <div className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-gold/10">
-          <span className="text-3xl text-gold">★</span>
+        <div className={`mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full ${isVIPRoom ? 'bg-vip/10' : 'bg-gold/10'}`}>
+          <span className={`text-3xl ${isVIPRoom ? 'text-vip' : 'text-gold'}`}>★</span>
         </div>
-        <h1 className="text-3xl font-semibold text-ink">Accès Premium requis</h1>
+        <h1 className="text-3xl font-semibold text-ink">
+          {isVIPRoom ? 'Accès VIP requis' : 'Accès Premium requis'}
+        </h1>
         <p className="mt-3 text-slate-600">
-          La Chambre XL est exclusivement réservée aux clients avec le statut{' '}
-          <strong className="text-gold-dark">Premium</strong>.
+          {isVIPRoom ? (
+            <>
+              La Suite VIP Mer est exclusivement réservée aux clients avec le statut{' '}
+              <strong className="text-vip-dark">VIP</strong>.
+            </>
+          ) : (
+            <>
+              La Chambre XL est exclusivement réservée aux clients avec le statut{' '}
+              <strong className="text-gold-dark">Premium</strong>.
+            </>
+          )}
         </p>
         <p className="mt-2 text-sm text-slate-400">
-          Activez le statut Premium depuis l'en-tête pour accéder à cette chambre.
+          {isVIPRoom
+            ? 'Activez le statut VIP depuis l\'en-tête pour accéder à cette chambre.'
+            : 'Activez le statut Premium depuis l\'en-tête pour accéder à cette chambre.'}
         </p>
         <Link
           to="/"
@@ -51,7 +65,8 @@ export default function RoomDetailPage() {
     )
   }
 
-  const isXL = room.premiumOnly === true
+  const isVIPRoom = room.type === 'vip'
+  const isXL = room.premiumOnly === true && !isVIPRoom
   const isPremiumPlus = room.id === 'premium-plus'
 
   return (
@@ -67,6 +82,11 @@ export default function RoomDetailPage() {
         <div>
           <div className="flex items-center gap-3">
             <h1 className="text-3xl font-semibold text-ink sm:text-4xl">{room.name}</h1>
+            {isVIPRoom && (
+              <span className="rounded-full bg-vip px-3 py-1 text-xs font-semibold text-white">
+                ★ VIP
+              </span>
+            )}
             {isXL && (
               <span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white">
                 {isPremiumPlus ? '★ Premium +' : '★ Premium XL'}
@@ -76,6 +96,11 @@ export default function RoomDetailPage() {
           <p className="mt-2 text-sm text-slate-500">
             {room.surface} m² · {room.bedType} · jusqu'à {room.maxGuests} personne{room.maxGuests > 1 ? 's' : ''}
           </p>
+          {isVIPRoom && (
+            <p className="mt-1 text-sm font-medium text-vip-dark">
+              {room.pricePerNight}€ / nuit · Tarif VIP (4× tarif de base)
+            </p>
+          )}
           {isXL && (
             <p className="mt-1 text-sm font-medium text-gold-dark">
               {room.pricePerNight}€ / nuit · {isPremiumPlus ? 'Tarif premium (3× tarif de base)' : 'Tarif premium (2× tarif de base)'}
@@ -98,7 +123,7 @@ export default function RoomDetailPage() {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {room.amenities.map((a) => (
                 <li key={a} className="flex items-start gap-3 text-sm text-slate-700">
-                  <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                  <span aria-hidden className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${isVIPRoom ? 'bg-vip' : 'bg-gold'}`} />
                   {a}
                 </li>
               ))}

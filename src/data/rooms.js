@@ -150,6 +150,42 @@ export const rooms = [
       'Transfert aéroport offert',
     ],
   },
+  {
+    id: 'vip-sea-view',
+    name: 'Suite VIP Mer',
+    type: 'vip',
+    premiumOnly: true,
+    vipOnly: true,
+    shortDescription: 'Suite VIP d\'exception de 95 m² avec vue panoramique sur mer, accès plage privée et services ultra-luxe.',
+    longDescription:
+      "La Suite VIP Mer est l'expérience absolue au sein de WaveStay. Ses 95 m² baignés de lumière offrent une vue panoramique époustouflante sur la mer depuis chaque pièce. Réveillez-vous face aux flots depuis votre lit King Size XXL, profitez du jacuzzi extérieur sur la terrasse privée face à l'océan, et accédez directement à la plage VIP réservée à nos hôtes les plus privilégiés. Service de majordome personnel 24h/24, spa privatif et menu gastronomique sur mesure complètent cette expérience unique.",
+    pricePerNight: BASE_PRICE_REFERENCE * 4,
+    surface: 95,
+    bedType: 'Lit King Size XXL vue sur mer',
+    maxGuests: 4,
+    images: [
+      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&q=80',
+      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80',
+      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80',
+      'https://images.unsplash.com/photo-1439130490301-25e322d88054?w=1200&q=80',
+    ],
+    amenities: [
+      'Vue panoramique sur mer',
+      'Accès plage VIP privée',
+      'Terrasse privée avec jacuzzi face à l\'océan',
+      'Suite 95 m² tout confort',
+      'Majordome personnel 24/7',
+      'Spa privatif & soin bien-être inclus',
+      'Wi-Fi haut débit dédié fibre',
+      'Climatisation & purificateur d\'air premium',
+      'Double salle de bain en marbre',
+      'TV OLED 85" & home cinéma',
+      'Bar privatif & cave à champagne',
+      'Menu gastronomique sur mesure',
+      'Petit-déjeuner en terrasse face à la mer',
+      'Transfert aéroport en limousine offert',
+    ],
+  },
 ]
 
 export function getRoomById(id) {
@@ -157,18 +193,26 @@ export function getRoomById(id) {
 }
 
 /**
- * Retourne les chambres accessibles selon le statut premium de l'utilisateur.
- * Les chambres de type XL (premiumOnly: true) sont exclues pour les non-premium.
+ * Retourne les chambres accessibles selon le statut de l'utilisateur.
+ * - Les chambres premiumOnly sont exclues pour les non-premium.
+ * - Les chambres vipOnly sont exclues pour les non-VIP (même premium).
  */
-export function getAvailableRooms(isPremium = false) {
-  return rooms.filter((room) => !room.premiumOnly || isPremium)
+export function getAvailableRooms(isPremium = false, isVIP = false) {
+  return rooms.filter((room) => {
+    if (room.vipOnly) return isVIP
+    if (room.premiumOnly) return isPremium || isVIP
+    return true
+  })
 }
 
 /**
  * Vérifie si une chambre est accessible à un utilisateur.
- * Renvoie false si la chambre est premiumOnly et l'utilisateur non-premium.
+ * Renvoie false si la chambre est vipOnly et l'utilisateur non-VIP,
+ * ou si la chambre est premiumOnly et l'utilisateur non-premium.
  */
-export function canAccessRoom(room, isPremium = false) {
+export function canAccessRoom(room, isPremium = false, isVIP = false) {
   if (!room) return false
-  return !room.premiumOnly || isPremium
+  if (room.vipOnly) return isVIP
+  if (room.premiumOnly) return isPremium || isVIP
+  return true
 }

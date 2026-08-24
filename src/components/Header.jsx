@@ -2,7 +2,31 @@ import { Link, NavLink } from 'react-router'
 import { useUser } from '../context/UserContext'
 
 export default function Header() {
-  const { isPremium, setIsPremium } = useUser()
+  const { isPremium, setIsPremium, isVIP, setIsVIP } = useUser()
+
+  // Cycle: Standard → Premium → VIP → Standard
+  function cycleSubscription() {
+    if (!isPremium && !isVIP) {
+      // Standard → Premium
+      setIsPremium(true)
+      setIsVIP(false)
+    } else if (isPremium && !isVIP) {
+      // Premium → VIP
+      setIsPremium(true)
+      setIsVIP(true)
+    } else {
+      // VIP → Standard
+      setIsPremium(false)
+      setIsVIP(false)
+    }
+  }
+
+  const label = isVIP ? '★ VIP' : isPremium ? '★ Premium' : '☆ Standard'
+  const btnClass = isVIP
+    ? 'border-vip bg-vip/10 text-vip-dark hover:bg-vip/20'
+    : isPremium
+    ? 'border-gold bg-gold/10 text-gold-dark hover:bg-gold/20'
+    : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100'
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
@@ -24,18 +48,20 @@ export default function Header() {
           <a href="#contact" className="transition-colors hover:text-ink">
             Contact
           </a>
-          {/* Sélecteur de statut premium — simulation pour la démo */}
+          {/* Sélecteur de statut abonnement — simulation pour la démo (3 états) */}
           <button
             type="button"
-            onClick={() => setIsPremium((v) => !v)}
-            title={isPremium ? 'Désactiver le statut Premium' : 'Activer le statut Premium'}
-            className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
-              isPremium
-                ? 'border-gold bg-gold/10 text-gold-dark hover:bg-gold/20'
-                : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100'
-            }`}
+            onClick={cycleSubscription}
+            title={
+              isVIP
+                ? 'Désactiver le statut VIP'
+                : isPremium
+                ? 'Passer au statut VIP'
+                : 'Activer le statut Premium'
+            }
+            className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${btnClass}`}
           >
-            <span>{isPremium ? '★ Premium' : '☆ Standard'}</span>
+            <span>{label}</span>
           </button>
           <Link
             to="/"

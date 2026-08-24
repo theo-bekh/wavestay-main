@@ -5,6 +5,8 @@
   --color-gold: #d4a24c;
   --color-gold-dark: #b8862e;
   --color-cream: #faf7f2;
+  --color-vip: #0ea5e9;
+  --color-vip-dark: #0284c7;
 }
 
 @layer base {

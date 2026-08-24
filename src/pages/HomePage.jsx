@@ -10,12 +10,12 @@ function todayPlus(days) {
 }
 
 export default function HomePage() {
-  const { isPremium } = useUser()
+  const { isPremium, isVIP } = useUser()
   const [checkIn, setCheckIn] = useState(todayPlus(7))
   const [checkOut, setCheckOut] = useState(todayPlus(8))
   const [guests, setGuests] = useState(2)
 
-  const visibleRooms = getAvailableRooms(isPremium)
+  const visibleRooms = getAvailableRooms(isPremium, isVIP)
 
   return (
     <>
@@ -95,9 +95,14 @@ export default function HomePage() {
             <h2 className="mt-2 text-3xl font-semibold text-ink">
               {visibleRooms.length} chambre{visibleRooms.length > 1 ? 's' : ''} disponible{visibleRooms.length > 1 ? 's' : ''}
             </h2>
-            {!isPremium && (
+            {!isPremium && !isVIP && (
               <p className="mt-1 text-sm text-slate-400">
-                Passez au statut Premium pour accéder aux chambres XL exclusives.
+                Passez au statut Premium ou VIP pour accéder aux chambres exclusives.
+              </p>
+            )}
+            {isPremium && !isVIP && (
+              <p className="mt-1 text-sm text-slate-400">
+                Passez au statut VIP pour accéder à la Suite VIP Mer.
               </p>
             )}
           </div>
