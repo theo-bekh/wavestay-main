@@ -1,8 +1,19 @@
 import { Link } from 'react-router'
 
+function getPremiumBadgeLabel(room) {
+  if (room.id === 'premium-plus') return '★ Premium +'
+  if (room.id === 'bungalow-premium') return '★ Bungalow Premium'
+  return '★ Premium XL'
+}
+
+function getPremiumTariffLabel(room) {
+  if (room.id === 'premium-plus') return 'Tarif premium (3× tarif de base)'
+  if (room.id === 'bungalow-premium') return 'Tarif premium (4× tarif de base)'
+  return 'Tarif premium (2× tarif de base)'
+}
+
 export default function RoomCard({ room }) {
   const isXL = room.premiumOnly === true
-  const isPremiumPlus = room.id === 'premium-plus'
 
   return (
     <article
@@ -19,7 +30,7 @@ export default function RoomCard({ room }) {
         />
         {isXL && (
           <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white shadow">
-            {isPremiumPlus ? '★ Premium +' : '★ Premium XL'}
+            {getPremiumBadgeLabel(room)}
           </span>
         )}
       </Link>
@@ -39,7 +50,7 @@ export default function RoomCard({ room }) {
             </p>
             {isXL && (
               <p className="mt-0.5 text-xs text-slate-400">
-                {isPremiumPlus ? 'Tarif premium (3× tarif de base)' : 'Tarif premium (2× tarif de base)'}
+                {getPremiumTariffLabel(room)}
               </p>
             )}
           </div>

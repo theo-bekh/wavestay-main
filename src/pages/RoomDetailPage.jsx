@@ -52,7 +52,18 @@ export default function RoomDetailPage() {
   }
 
   const isXL = room.premiumOnly === true
-  const isPremiumPlus = room.id === 'premium-plus'
+
+  function getPremiumBadgeLabel() {
+    if (room.id === 'premium-plus') return '★ Premium +'
+    if (room.id === 'bungalow-premium') return '★ Bungalow Premium'
+    return '★ Premium XL'
+  }
+
+  function getPremiumTariffLabel() {
+    if (room.id === 'premium-plus') return 'Tarif premium (3× tarif de base)'
+    if (room.id === 'bungalow-premium') return 'Tarif premium (4× tarif de base)'
+    return 'Tarif premium (2× tarif de base)'
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10">
@@ -69,7 +80,7 @@ export default function RoomDetailPage() {
             <h1 className="text-3xl font-semibold text-ink sm:text-4xl">{room.name}</h1>
             {isXL && (
               <span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white">
-                {isPremiumPlus ? '★ Premium +' : '★ Premium XL'}
+                {getPremiumBadgeLabel()}
               </span>
             )}
           </div>
@@ -78,7 +89,7 @@ export default function RoomDetailPage() {
           </p>
           {isXL && (
             <p className="mt-1 text-sm font-medium text-gold-dark">
-              {room.pricePerNight}€ / nuit · {isPremiumPlus ? 'Tarif premium (3× tarif de base)' : 'Tarif premium (2× tarif de base)'}
+              {room.pricePerNight}€ / nuit · {getPremiumTariffLabel()}
             </p>
           )}
         </div>
