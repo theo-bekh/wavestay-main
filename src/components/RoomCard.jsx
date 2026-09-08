@@ -1,8 +1,23 @@
 import { Link } from 'react-router'
 
+function getPremiumLabel(room) {
+  if (!room.premiumOnly) return null
+  if (room.id === 'premium-plus') return '★ Premium +'
+  if (room.id === 'suite-prestige-cotiere') return '★ Premium'
+  return '★ Premium XL'
+}
+
+function getPremiumPriceNote(room) {
+  if (!room.premiumOnly) return null
+  if (room.id === 'premium-plus') return 'Tarif premium (3× tarif de base)'
+  if (room.id === 'suite-prestige-cotiere') return 'Tarif premium (5× tarif de base)'
+  return 'Tarif premium (2× tarif de base)'
+}
+
 export default function RoomCard({ room }) {
   const isXL = room.premiumOnly === true
-  const isPremiumPlus = room.id === 'premium-plus'
+  const premiumLabel = getPremiumLabel(room)
+  const priceNote = getPremiumPriceNote(room)
 
   return (
     <article
@@ -19,7 +34,7 @@ export default function RoomCard({ room }) {
         />
         {isXL && (
           <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-white shadow">
-            {isPremiumPlus ? '★ Premium +' : '★ Premium XL'}
+            {premiumLabel}
           </span>
         )}
       </Link>
@@ -39,15 +54,13 @@ export default function RoomCard({ room }) {
             </p>
             {isXL && (
               <p className="mt-0.5 text-xs text-slate-400">
-                {isPremiumPlus ? 'Tarif premium (3× tarif de base)' : 'Tarif premium (2× tarif de base)'}
+                {priceNote}
               </p>
             )}
           </div>
           <Link
             to={`/rooms/${room.id}`}
-            className={`rounded-full px-5 py-2 text-sm font-medium text-white transition-colors ${
-              isXL ? 'bg-gold hover:bg-gold-dark' : 'bg-gold hover:bg-gold-dark'
-            }`}
+            className="rounded-full px-5 py-2 text-sm font-medium text-white transition-colors bg-gold hover:bg-gold-dark"
           >
             Voir la chambre
           </Link>
