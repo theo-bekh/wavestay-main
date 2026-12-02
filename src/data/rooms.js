@@ -150,6 +150,41 @@ export const rooms = [
       'Transfert aéroport offert',
     ],
   },
+  {
+    id: 'suite-prestige-8',
+    name: 'Suite Prestige 8 personnes',
+    type: 'prestige',
+    premiumOnly: true,
+    shortDescription: 'Suite ultra-luxe de 120 m² avec jacuzzi privé, bar privatif et services d\'excellence, pour jusqu\'à 8 personnes — exclusivement réservée aux clients premium.',
+    longDescription:
+      "La Suite Prestige 8 personnes représente l'apogée de l'hébergement de luxe à WaveStay. Ses 120 m² d'exception ont été pensés pour accueillir des groupes privilégiés dans un cadre somptueux. Deux espaces nuit distincts avec lit King Size XXL et canapé convertible grand confort, jacuzzi privatif à jets bouillonnants, double salle de bain en marbre noir, bar privatif avec sélection de grands crus, et une conciergerie personnelle disponible 24h/24. Chaque détail a été soigné pour offrir une expérience hôtelière hors norme, à la hauteur des attentes les plus exigeantes.",
+    pricePerNight: BASE_PRICE_REFERENCE * 4,
+    surface: 120,
+    bedType: 'Lit King Size XXL + canapé convertible',
+    maxGuests: 8,
+    images: [
+      'https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=1200&q=80',
+      'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=1200&q=80',
+      'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=80',
+      'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1200&q=80',
+    ],
+    amenities: [
+      'Jacuzzi privé',
+      'Suite XXL 120 m²',
+      'Accès exclusif clients premium',
+      'Double salle de bain en marbre noir',
+      'Bar privatif & cave à grands crus',
+      'Wi-Fi haut débit dédié fibre',
+      'Climatisation & purificateur d\'air premium',
+      'Coin salon XXL avec canapés grand confort',
+      'TV OLED 100"',
+      'Machine Nespresso & minibar grand cru',
+      'Peignoir, chaussons & kit soins prestige',
+      'Conciergerie personnelle 24/7',
+      'Petit-déjeuner gastronomique inclus',
+      'Transfert aéroport offert',
+    ],
+  },
 ]
 
 export function getRoomById(id) {
